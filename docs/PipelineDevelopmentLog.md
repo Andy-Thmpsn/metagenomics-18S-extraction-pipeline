@@ -1,4 +1,3 @@
-
 NOTE: 6/26/2026
 
 To Get this Project ready for an interview:
@@ -21,6 +20,21 @@ Tier 3 (nice bonus)
     Unit tests
 
 These are impressive but not necessary to get interviews.
+
+## PENDING UPDATES ##
+
+   ## Main.sh ##
+
+   # Try different databases (SILVA/NCBI) and compare to PR2
+   # Revisit my "Best Hit" algorithm. 
+   # Optimize hmmr and blastn search parameters
+   # Double check that all the steps of the pipeline are working as intended
+   # Make a separate script file for the metadata reformatting section (mostly for clarity)
+
+    ## fstq2fsta.sh ##
+
+    # None
+
 
 LAST UPDATED: 11/16/2022
 NOTE: This pipeline is permanently on hold

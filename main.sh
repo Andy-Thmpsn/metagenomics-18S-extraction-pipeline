@@ -20,31 +20,7 @@ export OMP_NUM_THREADS=$SLURM_CPUS_ON_NODE
 
 #################
 
-
-## PENDING UPDATES ##
-
-   # See Readme file (Guide2Pipeline.txt) for full list
-
-   ## Try different databases (SILVA/NCBI) and compare to PR2
-   ## Revisit my "Best Hit" algorithm. 
-   ## Optimize hmmr and blastn search parameters
-   ## Double check that all the steps of the pipeline are working as intended
-   ## Make a separate script file for the metadata reformatting section (mostly for clarity)
-
-
-## VARIABLES ##
-
-HOME_PATH=~/NEON_processed
-RAW_PATH=~/compute/NEON/Raw
-LINKS_PATH=$HOME_PATH/DataLinks
-HMMR_PATH=$HOME_PATH/Xtract/SSU_BLAST  ## BEWARE: Path name and variable_name match what is in ~/NEON_processed/Pipeline/pipeline.sh. DO NOT CHANGE.
-MTDA_PATH=$HMMR_PATH/mtgnmDnaXtrcts
-QC_PATH=$HOME_PATH/QCtrl
-TRMD_PATH=~/compute/NEON/Trimmed
-LOG_PATH=$HOME_PATH/LogFiles
-
-scripts=$HOME_PATH/Pipeline
-
+source config/config.sh
 
 ## INPUT SITE FILE ##
 
@@ -80,7 +56,7 @@ get_data () {                ## DOWNLOAD DATA FROM NEON WEBSITE ## ALL OPERATION
     while read name;       ### WARNING: be careful with this. You need to manually select the line you want below (for legacy or non files) and make sure it doesn't overwrite the other type of file already there. In reality, you shouldn't need to use this again...
     do
         awk '{print $(NF-1)}' $MTDA_PATH/og_files/${name}.rawDataFiles.tbl | sort -u > ${name}.file         #for "legacy" files
-        #awk '{print $NF}' $i | sort -u > ${i/.rawDataFiles.tbl/.file}         #forregular files
+        #awk '{print $NF}' $i | sort -u > ${i/.rawDataFiles.tbl/.file}         #for regular files
     mv ${name}.file $LINKS_PATH/.
   done<$HMMR_PATH/$SiteList
 
@@ -202,23 +178,23 @@ pre_process () {
     #metagenomeDnaExtraction
     #RawDataFiles
 
- elif [ "$1" == "reformat" ]; then
-  echo "Formatting NEON Metadata..."
+  elif [ "$1" == "reformat" ]; then
+   echo "Formatting NEON Metadata..."
 
- #metagenomeDnaExtraction
-  for i in $MTDA_PATH/*.metagenomeDnaExtraction.csv; do          
-    echo "MetagenomeDnaExtraction File: "$i
+  ## metagenomeDnaExtraction
+   for i in $MTDA_PATH/*.metagenomeDnaExtraction.csv; do          
+     echo "MetagenomeDnaExtraction File: "$i
 
- ## Add Header to New metagenomeDnaExtraction File (.tbl)
-    head -1 $i | tr ' ' '_' | tr -d '"' | tr ',' '\t' > ${i/.csv/.tbl}                        
+  ## Add Header to New metagenomeDnaExtraction File (.tbl)
+     head -1 $i | tr ' ' '_' | tr -d '"' | tr ',' '\t' > ${i/.csv/.tbl}                        
 
- ## Filter for "metagenome" samples and add to new file (.tbl)
-    cat $i | tr ' ' '_' | tr -d '"' | tr ',' '\t' | grep -P "\tmetagenomics\t" >> ${i/.csv/.tbl} #   
+  ## Filter for "metagenome" samples and add to new file (.tbl)
+     cat $i | tr ' ' '_' | tr -d '"' | tr ',' '\t' | grep -P "\tmetagenomics\t" >> ${i/.csv/.tbl} #   
   
-  done
+   done
 
-  #RawDataFiles
-  for q in $MTDA_PATH/*.rawDataFiles.csv  ## TESTED/WORKS ###         # Clean this up when you get a chance (e.g., split the join command so it's easier to parse, put comments etc.)
+   ## RawDataFiles
+   for q in $MTDA_PATH/*.rawDataFiles.csv  ## TESTED/WORKS ###         # Clean this up when you get a chance (e.g., split the join command so it's easier to parse, put comments etc.)
    do
    echo "RawDataFile: "$q
 
@@ -226,7 +202,7 @@ pre_process () {
    #Convert to human readable, make list file
    cat $q | tr ' ' '_' | tr -d '"' | tr ',' '\t' | tee ${q/.csv/.tbl} | awk '{print $11, $12}' | tail -n+2 | sed 's/_R[0-9].*[fastq].*//g' >  ${q/.rawDataFiles.csv/.list}
 
-   # Merge List and metagenomeDnaExtraction.tbl to create metadata.tbl
+   ## Merge List and metagenomeDnaExtraction.tbl to create metadata.tbl
    join -1 10 -2 1 <(sort -k10,10 ${q/.rawDataFiles.csv/.metagenomeDnaExtraction.tbl}) <(sort -u -k1,1 ${q/.csv/.list}) > ${q/.rawDataFiles.csv/.metadata.tbl}
  
    ## Legacy Data (pre 2016)  ## Working 9/20/2022 ##
@@ -262,6 +238,7 @@ pre_process () {
    #rm $MTDA_PATH/"$site_name"_temp1.list 
 
 exit
+
 ## Modern Data
  # This compares the list of fastq file names in the $RAW_PATH/$SITE/. folder to the 'metagenome' ones from  the metadata files to make a final list of names that can be used to process the fastq files. The list is made twice, first by comparing column $1, and then column $NF. Depending on the site, the information is in either of those columns (it appears the formatting was not consistent over time or across sites).   
    while read metadata_name; do

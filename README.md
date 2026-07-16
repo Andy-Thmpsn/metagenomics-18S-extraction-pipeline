@@ -1,4 +1,4 @@
-# EukSSU_Xtract
+# metagenomics-18S-extraction-pipeline
 
 1. What is this?
 2. How do I install it?
@@ -9,7 +9,7 @@
 
 ## Description
 
-"EukSSU_Xtract is a modular Bash-based pipeline for extracting and taxonomically classifying eukaryotic small-subunit ribosomal RNA (SSU rRNA) sequences from NEON soil metagenomic datasets (NEON = National Ecological Observatory Network). The pipeline automates data acquisition, preprocessing, SSU extraction, taxonomic assignment against the PR2 database, and generation of OTU tables for downstream ecological analyses.
+EukSSU_Xtract is a modular Bash-based pipeline for extracting and taxonomically classifying eukaryotic small-subunit ribosomal RNA (SSU rRNA) sequences from NEON soil metagenomic datasets (NEON = National Ecological Observatory Network). The pipeline automates data acquisition, preprocessing, SSU extraction, taxonomic assignment against the PR2 database, and generation of OTU tables for downstream ecological analyses.
 
 Extraction is done using nhmmer (Wheeler and Eddy 2013) and the Barrnap profile and identification is done against the protist ribosomal (PR2) database.
 

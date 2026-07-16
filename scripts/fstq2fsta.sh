@@ -18,10 +18,6 @@
 
 #################
 
-## PENDING UPDATES ##
-
-# None
-
 ## GENERAL VARIABLES ##
 
 SITE=BART_2016-07
