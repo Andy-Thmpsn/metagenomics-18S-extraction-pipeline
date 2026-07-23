@@ -7,7 +7,7 @@
 
 #SBATCH -J fstq2fsta_testing -o /fslhome/orange77/NEON_processed/LogFiles --mail-user=orange7724@gmail.com --mail-type=BEGIN --mail-type=END --mail-type=FAIL
 
-export OMP_NUM_THREADS=$SLURM_CPUS_ON_NODE
+#export OMP_NUM_THREADS=$SLURM_CPUS_ON_NODE
 
 #################
 ## SCRIPT INFO ##
@@ -19,8 +19,13 @@ export OMP_NUM_THREADS=$SLURM_CPUS_ON_NODE
 # Last Update: 3/3/2023 BY AR Thompson
 
 #################
+# Find the directory where this script lives
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-source config/config.sh
+#CONFIG=$SCRIPT_DIR/config/config.sh
+CONFIG=$SCRIPT_DIR/config/config_test.sh
+
+source $CONFIG
 
 ## INPUT SITE FILE ##
 

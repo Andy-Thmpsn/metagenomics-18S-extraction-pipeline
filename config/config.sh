@@ -1,4 +1,4 @@
-Config
+# Config File
 
 PROJECT_DIR=/app #HOME_PATH
 RAW_DIR=/data/raw #RAW_PATH
