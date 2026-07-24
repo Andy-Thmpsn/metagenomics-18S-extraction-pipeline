@@ -1,0 +1,11 @@
+.git
+.gitignore
+
+data/
+results/
+
+*.log
+*.tmp
+
+__pycache__/
+*.pyc
